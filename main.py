@@ -15,7 +15,10 @@ LIMIT = 280
 
 
 def main():
-    text = ENTRY
+    text = ENTRY.strip()
+    parts = text.split()
+    if len(parts) > 1:
+        text = parts[0]
     if len(text) > LIMIT:
         text = text[:LIMIT].rstrip()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
